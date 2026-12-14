@@ -1,0 +1,46 @@
+Hi Bro, now below is the decisiton we made regarding the implementation of SRJ, SRQ, SRP and SRX
+
+
+File type: SRJ and SRQ 
+
+The existing approach was described as if the file was "un processed" then those files will be moved to iteration 0. And a valid iteration cont was considered only from iteration 1. 
+
+So you are expected to have both the SRJ and SRQ be accepted by Kxtran-api, mostly just adding them in the POWER_BUILDER_FILE_TYPES. But then you want to identify the possible existing functionality of having the files like SRJ set to un processable and moved to iteration 0 (A valid initial upload would only create a iteration 1 and on further upload with project_uuid would create a subsecuent increamental interation). If such functionality/behaviour found then ensure both the SRJ and SRQ were handled in this way. Otherwise, let me know no such functionality found and ill see the posibilities. 
+
+ 
+File type: SRP (Template 2)
+ 
+We must start handling this. Analyse the provided oracle-form analyser service to discover all possible allowed types but not just the below from powerbuilder analyser service
+
+"""
+ALLOWED_NODE_TYPES = [
+    "Application",
+    "FormModule",
+    "MenuModule",
+    "Window",
+    "Canvas",
+    "ObjectLibrary",
+    "Block",
+    "Item",
+    "Menu",
+    "MenuItem",
+    "ProgramUnit",
+    "Trigger",
+    "Structure",
+]
+"""
+
+And identify the most suitable type. And provide a clean and clear information on why a type was identified (However the provided "PowerBuilder Analyser Handling .srq, .srp, .srj and Other Extensions" document suggesting ProgramUnit. Consider types like ProgramUnit, Block, or other types).
+
+Also find the suitable and most compatible node structure with attributes which should be generic enough to handle all posible content of SRP (not just the provided sample).
+
+
+
+File type: SRX (Template 1)
+
+We are moving this On-Hold for now. The SME (Subject Matter Expert) will provide us with the sample application which utilize SRX type for our analysis, implementation and testing. 
+ 
+ 
+
+
+As usual do not generate all the files of entire service. Instead generate only the files with change with there directory location and the service name it belongs to.
